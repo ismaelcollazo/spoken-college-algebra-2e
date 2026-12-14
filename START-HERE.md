@@ -6,7 +6,7 @@ Open the listening player (the GitHub Pages page for this repository) and press 
 
 ## The offline way
 
-1. Download the zip for the part you want from release v1.0-2026-12.
+1. Download the zip for the part you want from the current release, v1.1-2026-12-player-cure.
 2. Unzip it. Inside are the part's text file, `Play-a-Page-Range.html`, and the recordings under `Audio/Pages/`.
 3. Open `Play-a-Page-Range.html` in a browser, choose a start page and an end page, and press play. It plays the pages in order, one after another.
 4. Or play any single MP3 directly: the files are named `Print-Page-N.mp3` by print page.

@@ -9,11 +9,12 @@ A complete spoken edition of *College Algebra 2e* by Jay Abramson (senior contri
 - **The whole book as text** — `book/College-Algebra-2e.txt` carries print pages 7–944, with per-part text files beside it; the Preface (print pages 1–6) is carried in the Front Matter part file, whose text has no page markers. and an HTML edition (`book/College-Algebra-2e-Embedded.html`) with every figure reading standing in full as text.
 - **An offline page-range player** — `book/Play-a-Page-Range.html`: open it from a folder that also holds the recordings and it plays any range of print pages in order.
 - **A listening player** — the `docs/index.html` page (GitHub Pages) streams every recording from the release.
+- **In the listening player** — every entry is labeled by its print page first: the print page is the number to search and turn to, followed by the recording's number in book order, shown as “Page N” (in this edition the two numbers match, since every print page from 1 to 944 carries a recording). The player opens with a Contents list and a search box — jump to the Front Matter or any chapter by name, or search by print page number — and it remembers where you stopped in each recording.
 - **Audit receipts** — `audit-receipts/`: the page-audio manifest, a SHA-256 collection manifest covering all 944 recordings together with the ten part zips (954 entries in all), the audit summary, and the production timeline.
 
 ## Downloads
 
-Release **v1.0-2026-12** carries all 944 recordings as individual MP3 files, plus one zip per part (Front Matter, Chapters 1–9). Each zip also contains that part's text file and the offline page-range player, with the recordings under `Audio/Pages/` — the layout the player expects.
+Release **v1.0-2026-12** carries all 944 recordings as individual MP3 files, plus one zip per part (Front Matter, Chapters 1–9). The current release, **v1.1-2026-12-player-cure**, carries the same recordings and the same zips; the listening player streams its recordings from that release. Each zip also contains that part's text file and the offline page-range player, with the recordings under `Audio/Pages/` — the layout the player expects.
 
 ## Known limits
 
