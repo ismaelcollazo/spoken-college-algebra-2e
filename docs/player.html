@@ -1059,6 +1059,21 @@
     }
     return au;
   }
+  function showEntry(el) {
+    // Move the student to an entry that carries no
+    // audio to play (a no-audio note entry): scroll
+    // it into view and land focus on it, the way
+    // playCurrent lands focus on a playing control.
+    // The entry is made focusable for the move
+    // (UPV3 newcomer finding N-1, Dec 15, 2026).
+    if (!el) { return; }
+    if (el.setAttribute) {
+      var hasTab = el.getAttribute ? el.getAttribute('tabindex') : null;
+      if (!hasTab) { el.setAttribute('tabindex', '-1'); }
+    }
+    if (el.scrollIntoView) { el.scrollIntoView(); }
+    if (el.focus) { el.focus({ preventScroll: true }); }
+  }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -1101,9 +1116,18 @@
     }
     if (!target && !numeric) {
       var links = document.querySelectorAll('nav a');
+      // 'Appendix', 'Appendix A', 'Appendix B' — the
+      // singular and lettered forms a teacher uses —
+      // reach the Appendices unit: its Contents name
+      // is the plural, which the plain substring test
+      // cannot match from the singular (UPV3 newcomer
+      // finding F-1, Dec 14, 2026).
+      var appendixAlias = /^appendix( [a-z])?$/.test(q);
       for (var i = 0; i < links.length; i++) {
-        if (norm(links[i].textContent).indexOf(q) !== -1 ||
-            squish(links[i].textContent).indexOf(squish(q)) !== -1) {
+        var linkText = norm(links[i].textContent);
+        if (linkText.indexOf(q) !== -1 ||
+            squish(links[i].textContent).indexOf(squish(q)) !== -1 ||
+            (appendixAlias && linkText.indexOf('appendices') === 0)) {
           var href = links[i].getAttribute('href');
           if (href && href.charAt(0) === '#') {
             var anchor = document.getElementById(href.slice(1));
@@ -1132,12 +1156,41 @@
         }
         startRun([audio], [ann], null, lead);
       } else if (numeric) {
-        out.textContent = 'There is no entry for print page ' + parseInt(m[1], 10) + ': that page carries no audio in this edition.';
+        // The target IS this page's entry — a
+        // no-audio note entry standing in the list
+        // at its place. Never announce 'no entry'
+        // for it: say the page carries no audio and
+        // its note entry stands in the list, and
+        // move the student to that entry (UPV3
+        // newcomer finding N-1, Dec 15, 2026).
+        showEntry(target);
+        out.textContent = 'Print page ' + parseInt(m[1], 10) + ' carries no audio in this edition: its note entry stands in the list at its place, and the search has moved to that entry.';
       } else {
+        showEntry(target);
         out.textContent = 'There is no audio for ' + label + ' in this edition.';
       }
     } else if (numeric) {
-      out.textContent = 'There is no entry for print page ' + parseInt(m[1], 10) + ': that page carries no audio in this edition.';
+      var n = parseInt(m[1], 10);
+      // A number outside the book's own span of print
+      // pages is not a silent page of this book — say
+      // so, distinctly from the no-audio reason given
+      // for blank/separator pages inside the span
+      // (UPV3 newcomer finding F-2, Dec 14, 2026).
+      var spanLo = null, spanHi = null;
+      var entries = document.querySelectorAll('[id^="print-page-"]');
+      for (var j = 0; j < entries.length; j++) {
+        var pn = parseInt(
+          entries[j].id.slice('print-page-'.length), 10);
+        if (!isNaN(pn)) {
+          if (spanLo === null || pn < spanLo) { spanLo = pn; }
+          if (spanHi === null || pn > spanHi) { spanHi = pn; }
+        }
+      }
+      if (spanLo !== null && (n < spanLo || n > spanHi)) {
+        out.textContent = 'Print page ' + n + ' is not a page of this book: this edition runs from print page ' + spanLo + ' to print page ' + spanHi + '.';
+      } else {
+        out.textContent = 'There is no entry for print page ' + n + ': that page carries no audio in this edition.';
+      }
     } else {
       out.textContent = 'No entry matches "' + input.value + '". Try a print page number, or a unit name such as Chapter 1.';
     }
