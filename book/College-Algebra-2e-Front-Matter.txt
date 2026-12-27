@@ -1,6 +1,7 @@
 College Algebra 2e (OpenStax) — Front Matter (Preface, print pages 1–6)
 Accessible spoken edition text, as recorded.
 
+Print page 1.
 Preface
 About OpenStax
 OpenStax is part of Rice University, which is a 501(c)(3) nonprofit charitable corporation. As an educational initiative, it's our mission to improve educational access and learning for everyone. Through our partnerships with philanthropic organizations and our alliance with other educational resource companies, we're breaking down the most common barriers to learning. Because we believe that everyone should and can have access to knowledge.
@@ -25,6 +26,7 @@ Chapter 2: Equations and Inequalities
 Chapters 3-6: The Algebraic Functions
 Chapter 3: Functions
 
+Print page 2.
 Chapter 4: Linear Functions
 Chapter 5: Polynomial and Rational Functions
 Chapter 6: Exponential and Logarithm Functions
@@ -47,6 +49,7 @@ Pedagogical Foundations and Features
 Learning Objectives
 Each chapter is divided into multiple sections (or modules), each of which is organized around a set of learning objectives. The learning objectives are listed explicitly at the beginning of each section and are the focal point of every instructional element.
 
+Print page 3.
 Narrative text
 Narrative text is used to introduce key concepts, terms, and definitions, to provide real-world context, and to provide transitions between topics and examples. Throughout this book, we rely on a few basic conventions to highlight the most important ideas:
 - Key terms are boldfaced, typically when first introduced and/or when formally defined.
@@ -71,6 +74,7 @@ Algebraic problems require students to apply algebraic manipulations demonstrate
 Graphical problems assess students' ability to interpret or produce a graph.
 Numeric problems require the student to perform calculations or computations.
 
+Print page 4.
 Technology problems encourage exploration through use of a graphing utility, either to visualize or verify algebraic results or to solve problems via an alternative to the methods demonstrated in the section.
 Extensions pose problems more challenging than the Examples demonstrated in the section. They require students to synthesize multiple learning objectives or apply critical thinking to solve complex problems.
 Real-World Applications present realistic problem scenarios from fields such as physics, geology, biology, finance, and the social sciences.
@@ -94,6 +98,7 @@ Additional Resources
 Student and Instructor Resources
 We've compiled additional resources for both students and instructors, including Getting Started Guides, an instructor solution manual, and PowerPoint slides. Instructor resources require a verified instructor account, which can be requested on your openstax.org log-in. Take advantage of these resources to supplement your OpenStax book.
 
+Print page 5.
 About the Authors
 Senior Contributing Author
 Jay Abramson, Arizona State University
@@ -145,6 +150,7 @@ Srabasti Dutta, Ashford University
 Kristyanna Erickson, Notre Dame of Maryland University
 Nicole Fernandez, Georgetown University / Kent State University
 
+Print page 6.
 David French, Tidewater Community College
 Douglas Furman, SUNY Ulster
 Erinn Izzo, Nicaragua Christian Academy
